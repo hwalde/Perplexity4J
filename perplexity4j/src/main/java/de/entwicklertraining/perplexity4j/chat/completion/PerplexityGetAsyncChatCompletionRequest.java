@@ -8,12 +8,12 @@ import org.json.JSONObject;
  * Represents a request to get the status and result of a specific asynchronous chat completion job.
  * This is a GET request to retrieve information about an async job by its ID.
  */
-public final class PerplexityGetAsyncChatCompletionRequest extends PerplexityRequest<PerplexityAsyncChatCompletionResponse> {
+public final class PerplexityGetAsyncChatCompletionRequest extends PerplexityRequest<PerplexityGetAsyncChatCompletionResponse> {
 
     private final String requestId;
 
     PerplexityGetAsyncChatCompletionRequest(String requestId) {
-        super(new DummyBuilder()); // Pass a minimal builder
+        super(new DummyBuilder());
         this.requestId = requestId;
     }
 
@@ -33,8 +33,8 @@ public final class PerplexityGetAsyncChatCompletionRequest extends PerplexityReq
     }
 
     @Override
-    public PerplexityAsyncChatCompletionResponse createResponse(String responseBody) {
-        return new PerplexityAsyncChatCompletionResponse(new JSONObject(responseBody), null);
+    public PerplexityGetAsyncChatCompletionResponse createResponse(String responseBody) {
+        return new PerplexityGetAsyncChatCompletionResponse(new JSONObject(responseBody), this);
     }
 
     /**
@@ -49,19 +49,19 @@ public final class PerplexityGetAsyncChatCompletionRequest extends PerplexityReq
         return new Builder(perplexityClient);
     }
 
-    // Minimal builder that satisfies the base class constructor requirement
+    // Dummy builder for parent constructor - uses correct return types
     private static class DummyBuilder extends de.entwicklertraining.api.base.ApiRequestBuilderBase<DummyBuilder, PerplexityGetAsyncChatCompletionRequest> {
         @Override
         public PerplexityGetAsyncChatCompletionRequest build() { return null; }
         
         @Override 
-        public PerplexityAsyncChatCompletionResponse execute() { return null; }
+        public PerplexityGetAsyncChatCompletionResponse execute() { return null; }
         
         @Override
-        public PerplexityAsyncChatCompletionResponse executeWithExponentialBackoff() { return null; }
+        public PerplexityGetAsyncChatCompletionResponse executeWithExponentialBackoff() { return null; }
     }
 
-    // Simple builder without inheritance
+    // Simple builder without inheritance  
     public static final class Builder {
         private final PerplexityClient perplexityClient;
         private String requestId;
@@ -80,10 +80,6 @@ public final class PerplexityGetAsyncChatCompletionRequest extends PerplexityReq
             return this;
         }
 
-        /**
-         * Builds the request.
-         * @return The configured request
-         */
         public PerplexityGetAsyncChatCompletionRequest build() {
             if (requestId == null || requestId.trim().isEmpty()) {
                 throw new IllegalArgumentException("Request ID is required");
@@ -91,19 +87,11 @@ public final class PerplexityGetAsyncChatCompletionRequest extends PerplexityReq
             return new PerplexityGetAsyncChatCompletionRequest(requestId);
         }
 
-        /**
-         * Executes the request and returns the response.
-         * @return The async chat completion response
-         */
-        public PerplexityAsyncChatCompletionResponse execute() {
+        public PerplexityGetAsyncChatCompletionResponse execute() {
             return perplexityClient.sendRequest(build());
         }
 
-        /**
-         * Executes the request with exponential backoff.
-         * @return The async chat completion response
-         */
-        public PerplexityAsyncChatCompletionResponse executeWithExponentialBackoff() {
+        public PerplexityGetAsyncChatCompletionResponse executeWithExponentialBackoff() {
             return perplexityClient.sendRequestWithExponentialBackoff(build());
         }
     }

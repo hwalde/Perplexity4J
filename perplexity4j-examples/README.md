@@ -46,12 +46,46 @@ This directory contains comprehensive examples demonstrating all features of the
   - Quarterly financial analysis
   - Flexible date format handling
 
+- **[PerplexityDomainFilterExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityDomainFilterExample.java)**
+  - Domain-specific search filtering
+  - Include/exclude website patterns
+  - News source filtering
+
+- **[PerplexitySearchControlExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexitySearchControlExample.java)**
+  - Fine-grained search control options
+  - Search result count optimization
+  - Context window management
+
 #### 🎓 Academic Research
 - **[PerplexityAcademicSearchExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAcademicSearchExample.java)**
   - Peer-reviewed source prioritization
   - Academic vs. web search comparison
   - Structured literature reviews with JSON Schema
   - Multi-disciplinary research
+
+#### 📈 Financial Data
+- **[PerplexitySECFilingsExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexitySECFilingsExample.java)**
+  - SEC filing analysis
+  - Financial document search
+  - Regulatory data extraction
+
+#### 📡 Streaming & Async Examples
+- **[PerplexityStreamingExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityStreamingExample.java)**
+  - Real-time response streaming
+  - Server-sent events handling
+  - Progressive content display
+
+- **[PerplexityAsyncChatCompletionBasicExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAsyncChatCompletionBasicExample.java)**
+  - Basic async chat completion
+  - Non-blocking request handling
+
+- **[PerplexityAsyncChatCompletionAdvancedExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAsyncChatCompletionAdvancedExample.java)**
+  - Advanced async patterns
+  - Status monitoring and callbacks
+
+- **[PerplexityAsyncListExample](src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAsyncListExample.java)**
+  - List async requests
+  - Batch operation monitoring
 
 ## 🚀 Getting Started
 
@@ -158,42 +192,6 @@ String finalAnswer = response.extractStructuredContent();
 - Use structured outputs to ensure consistent formatting
 - Validate extracted data with appropriate schemas
 
-## 🛠️ Common Patterns
-
-### Financial Analysis
-```java
-response = client.chat().completion()
-    .model(PerplexityModel.SONAR_PRO)
-    .addUserMessage("Analyze Q4 earnings for FAANG stocks")
-    .jsonSchema(financialMetricsSchema)
-    .searchAfterDate("10/01/2024")
-    .academicSearch()
-    .temperature(0.2)
-    .execute();
-```
-
-### Data Extraction
-```java
-// Email extraction
-response = client.chat().completion()
-    .model(PerplexityModel.SONAR) // Required for regex
-    .addUserMessage("Find contact email for company X")
-    .regexFormat(PerplexityRegexFormat.CommonPatterns.EMAIL)
-    .temperature(0.1)
-    .execute();
-```
-
-### Research Literature Review
-```java
-response = client.chat().completion()
-    .model(PerplexityModel.SONAR_DEEP_RESEARCH)
-    .addUserMessage("Literature review on AI in healthcare")
-    .searchMode(SearchMode.ACADEMIC)
-    .jsonSchema(literatureReviewSchema)
-    .reasoningEffort(ReasoningEffort.HIGH)
-    .searchAfterDate("01/01/2022")
-    .execute();
-```
 
 ## 📈 Performance Notes
 

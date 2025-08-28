@@ -54,6 +54,17 @@ mvn deploy  # examples module will be automatically skipped
 - `PerplexityResponse` - Abstract base for all API responses with JSON parsing
 - Each endpoint has its own Request/Response pair in dedicated packages:
   - `chat.completion` - Chat completion API with full 2025 feature support
+  - **Synchronous API Classes**:
+    - `PerplexityChatCompletionRequest` - Sync chat completion requests
+    - `PerplexityChatCompletionResponse` - Sync response handling
+  - **Asynchronous API Classes**:
+    - `PerplexityAsyncChatCompletionRequest` - Create async jobs
+    - `PerplexityAsyncChatCompletionResponse` - Initial async job response
+    - `PerplexityGetAsyncChatCompletionRequest` - Get async job status/results
+    - `PerplexityGetAsyncChatCompletionResponse` - Async job result response
+    - `PerplexityAsyncChatCompletionsListResponse` - List all async jobs
+    - `PerplexityAsyncChatCompletionSummary` - Summary info for job listings
+    - `PerplexityAsyncStatus` - Job status enumeration (PENDING, COMPLETED, FAILED)
 
 ### New 2025 API Features Implementation
 
@@ -140,12 +151,23 @@ The examples system has been completely overhauled with comprehensive demonstrat
 - `PerplexityChatCompletionExample` - Modern usage with new models and response handling
 
 ### New Advanced Examples
+
+**Synchronous Examples:**
 - `PerplexityJsonSchemaExample` - Financial analysis and product comparisons with structured output
 - `PerplexityRegexFormatExample` - Data extraction patterns (email, URLs, etc.)
 - `PerplexityReasoningModelExample` - Reasoning models with different effort levels
 - `PerplexityWebSearchOptionsExample` - Location-based search and context optimization  
 - `PerplexityDateFiltersExample` - Temporal filtering and historical analysis
 - `PerplexityAcademicSearchExample` - Scholarly research and literature reviews
+- `PerplexitySECFilingsExample` - Financial analysis using SEC filings
+- `PerplexitySearchControlExample` - Control when web search is triggered
+- `PerplexityDomainFilterExample` - Advanced domain filtering capabilities
+- `PerplexityStreamingExample` - Real-time streaming responses
+
+**Asynchronous Examples:**
+- `PerplexityAsyncChatCompletionBasicExample` - Basic async job creation and polling
+- `PerplexityAsyncChatCompletionAdvancedExample` - Advanced polling with timeout and error handling  
+- `PerplexityAsyncListExample` - List and manage multiple async jobs
 
 Each example includes:
 - Comprehensive error handling
@@ -166,6 +188,7 @@ Each example includes:
 
 ### Common Patterns
 
+**Synchronous API Usage:**
 ```java
 // Modern API usage
 PerplexityChatCompletionResponse response = client.chat().completion()
@@ -182,6 +205,38 @@ PerplexityChatCompletionResponse response = client.chat().completion()
 List<SearchResult> sources = response.getSearchResults();
 String reasoning = response.extractReasoningContent();
 String data = response.extractStructuredContent();
+```
+
+**Asynchronous API Usage:**
+```java
+// Create async job
+PerplexityAsyncChatCompletionResponse asyncJob = client.async().chat().completion()
+    .create()
+    .model(PerplexityModel.SONAR_DEEP_RESEARCH)
+    .addUserMessage("Complex research query")
+    .temperature(0.1)
+    .execute();
+
+String jobId = asyncJob.getId();
+
+// Poll for completion
+PerplexityGetAsyncChatCompletionResponse result = client.async().chat().completion()
+    .get(jobId)
+    .execute();
+
+if (result.isCompleted()) {
+    String response = result.getAssistantMessage();
+    // Process completed result
+} else if (result.isFailed()) {
+    String error = result.getErrorMessage();
+    // Handle failure
+}
+
+// List all async jobs
+PerplexityAsyncChatCompletionsListResponse jobs = client.async().chat().completion()
+    .list()
+    .limit(50)
+    .execute();
 ```
 
 ### Extending the Library
@@ -202,6 +257,9 @@ To add new endpoints:
 
 ### Current API Support (2025)
 - ✅ All 5 model types (SONAR, SONAR_PRO, SONAR_DEEP_RESEARCH, SONAR_REASONING, SONAR_REASONING_PRO)
+- ✅ **Synchronous Chat Completions** (`POST /chat/completions`)
+- ✅ **Asynchronous Chat Completions** (`POST /chat/completions` with async=true)
+- ✅ **Async Job Management** (`GET /chat/completions/{id}` and `GET /chat/completions`)
 - ✅ JSON Schema structured outputs
 - ✅ Regex format extraction
 - ✅ Academic vs Web search modes
@@ -230,20 +288,23 @@ To add new endpoints:
 ## Recent Major Updates (2025)
 
 ### Complete API Modernization
+* ✅ **Full Perplexity API Coverage**: All 4 endpoints (sync/async chat completions, job management, listing)
 * ✅ Updated all models to new enum system
 * ✅ Implemented full structured outputs support (JSON Schema + Regex)
 * ✅ Added reasoning model support with `<think>` tag extraction
+* ✅ **Asynchronous API Support**: Complete async job lifecycle management
 * ✅ Implemented academic search mode
 * ✅ Added comprehensive web search options with location support
 * ✅ Implemented flexible date filtering system
 * ✅ Enhanced response processing with all new API fields
-* ✅ Created comprehensive examples system with 7+ new examples
+* ✅ Created comprehensive examples system with 13+ new examples
 * ✅ Updated all existing examples to use modern API
 * ✅ Complete migration away from deprecated models
 
 ### File Structure Changes
 * ✅ Added 15+ new classes for API feature support
-* ✅ Comprehensive examples directory overhaul
+* ✅ **New Async API Classes**: 7 new classes for complete async support
+* ✅ Comprehensive examples directory overhaul with 18 total examples
 * ✅ Enhanced response processing capabilities
 
 ### Breaking Changes

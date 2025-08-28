@@ -4,14 +4,15 @@ A fluent Java API library for Perplexity AI that provides easy integration with 
 
 ## Features
 
-- Fluent API design with builder pattern
-- Full support for Perplexity chat completions with web search
-- Web search with domain and recency filters
-- Citation handling and extraction
-- Automatic retry with exponential backoff
-- Environment variable support for API keys
-- Type-safe request and response handling
-- Multi-turn conversation support
+- **Complete API Coverage** - Full support for all Perplexity AI endpoints (Chat Completions, Async operations, Listing)
+- **Fluent API design** - Builder pattern for easy, readable code
+- **Synchronous & Asynchronous** - Support for both sync and async chat completions
+- **Web search capabilities** - Domain and recency filters for enhanced search
+- **Citation handling** - Extract and work with web search citations
+- **Automatic retry** - Exponential backoff for rate limits and errors
+- **Environment variable support** - Easy API key configuration
+- **Type-safe** - Full type safety for requests and responses
+- **Multi-turn conversations** - Context-aware conversation support
 
 ## Installation
 
@@ -52,7 +53,9 @@ System.out.println(response.assistantMessage());
 
 ## API Endpoints
 
-### Chat Completion (`/chat/completions`)
+This library provides full support for all Perplexity API endpoints:
+
+### 1. Chat Completions (`POST /chat/completions`)
 
 The main endpoint for generating chat completions with web search capabilities.
 
@@ -90,6 +93,64 @@ PerplexityChatCompletionResponse response = client.chat().completion()
 String messageWithCitations = response.assistantMessage();
 String messageWithoutCitations = response.assistantMessageWithoutCitations();
 List<String> citations = response.getCitations();
+```
+
+### 2. Create Async Chat Completion (`POST /chat/completions`)
+
+Create asynchronous chat completion requests for long-running tasks.
+
+#### Basic Async Request
+
+```java
+// Create an async chat completion request
+PerplexityAsyncChatCompletionResponse asyncResponse = client.async().chat().completion()
+    .create()
+    .model(PerplexityModel.SONAR_DEEP_RESEARCH)
+    .addUserMessage("What are the latest developments in quantum computing?")
+    .temperature(0.2)
+    .maxTokens(500)
+    .execute();
+
+String jobId = asyncResponse.getId();
+System.out.println("Async job created with ID: " + jobId);
+```
+
+### 3. Get Async Chat Completion Response (`GET /chat/completions/{id}`)
+
+Retrieve the result of a specific asynchronous chat completion request.
+
+#### Get Async Result
+
+```java
+// Get the result of an async request
+PerplexityGetAsyncChatCompletionResponse asyncResult = client.async().chat().completion()
+    .get(jobId)
+    .execute();
+
+if (asyncResult.isCompleted()) {
+    System.out.println("Response: " + asyncResult.getAssistantMessage());
+} else if (asyncResult.isFailed()) {
+    System.out.println("Job failed: " + asyncResult.getErrorMessage());
+}
+```
+
+### 4. List Async Chat Completions (`GET /chat/completions`)
+
+List and monitor your asynchronous chat completion requests.
+
+#### List Async Requests
+
+```java
+// List async requests with pagination
+PerplexityAsyncChatCompletionsListResponse listResponse = client.async().chat().completion()
+    .list()
+    .limit(20)
+    .execute();
+
+List<PerplexityAsyncChatCompletionSummary> requests = listResponse.getRequests();
+for (PerplexityAsyncChatCompletionSummary request : requests) {
+    System.out.println("Job ID: " + request.getId() + ", Status: " + request.getStatus());
+}
 ```
 
 #### Multi-turn Conversations
@@ -209,11 +270,35 @@ PerplexityChatCompletionResponse response = client.chat().completion()
 
 See the `perplexity4j-examples` module for complete examples:
 
-- `PerplexityChatCompletionExample` - Basic chat completion with web search
-- `PerplexityChatWithCitationsExample` - Working with citations from web sources
-- `PerplexitySearchFilterExample` - Using domain and recency filters
-- `PerplexityConversationExample` - Multi-turn conversations with context
-- `PerplexityCustomSettingsExample` - Custom client configuration
+### Synchronous Examples
+
+**Basic Usage:**
+- [`PerplexityChatCompletionExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityChatCompletionExample.java) - Basic chat completion with web search
+- [`PerplexityChatWithCitationsExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityChatWithCitationsExample.java) - Working with citations from web search results
+- [`PerplexityConversationExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityConversationExample.java) - Multi-turn conversations with context preservation
+- [`PerplexityCustomSettingsExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityCustomSettingsExample.java) - Custom client configuration and API key management
+- [`PerplexityStreamingExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityStreamingExample.java) - Real-time streaming responses for interactive applications
+
+**Search & Filtering:**
+- [`PerplexitySearchFilterExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexitySearchFilterExample.java) - Basic domain and recency filters for web search
+- [`PerplexityDomainFilterExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityDomainFilterExample.java) - Advanced domain filtering with allowlist and denylist modes
+- [`PerplexityDateFiltersExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityDateFiltersExample.java) - Temporal search filtering by publication and update dates
+- [`PerplexityWebSearchOptionsExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityWebSearchOptionsExample.java) - Advanced search options including location-based and context size settings
+- [`PerplexitySearchControlExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexitySearchControlExample.java) - Control when web search is triggered using search classifiers
+
+**Specialized Models & Use Cases:**
+- [`PerplexityReasoningModelExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityReasoningModelExample.java) - Using reasoning models for deep analysis and detailed explanations
+- [`PerplexityAcademicSearchExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAcademicSearchExample.java) - Academic search mode for scholarly research and peer-reviewed sources
+- [`PerplexitySECFilingsExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexitySECFilingsExample.java) - Financial analysis using SEC filings and regulatory documents
+
+**Structured Output:**
+- [`PerplexityJsonSchemaExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityJsonSchemaExample.java) - Structured JSON responses using JSON Schema for data extraction
+- [`PerplexityRegexFormatExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityRegexFormatExample.java) - Pattern extraction using regex formatting (SONAR model only)
+
+### Asynchronous Examples
+- [`PerplexityAsyncChatCompletionBasicExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAsyncChatCompletionBasicExample.java) - Basic async chat completion with polling
+- [`PerplexityAsyncChatCompletionAdvancedExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAsyncChatCompletionAdvancedExample.java) - Advanced async polling with timeout and detailed result handling
+- [`PerplexityAsyncListExample`](perplexity4j-examples/src/main/java/de/entwicklertraining/perplexity4j/examples/PerplexityAsyncListExample.java) - List and manage async chat completion requests
 
 ## Project Structure
 

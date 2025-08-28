@@ -18,7 +18,7 @@ public class PerplexityChatCompletionExample {
         
         // Build a simple chat completion request using the new API
         PerplexityChatCompletionResponse response = client.chat().completion()
-                .model(PerplexityModel.SONAR_PRO) // Use new model enum
+                .model(PerplexityModel.SONAR) // Use new model enum
                 .addSystemMessage("You are a helpful research assistant.")
                 .addUserMessage("What are the latest developments in quantum computing in 2024?")
                 .maxTokens(1024)
